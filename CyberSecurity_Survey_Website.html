@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Awareness Survey — MAJU</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B2A4A;
+    --teal: #0F7B8C;
+    --teal-light: #E1F5F0;
+    --teal-mid: #C2EBE4;
+    --accent: #E74C3C;
+    --text: #1a1a2e;
+    --text-muted: #5a6172;
+    --text-light: #8a93a6;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --row-alt: #f0f7fb;
+    --shadow: 0 2px 12px rgba(15,123,140,0.08);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(15,123,140,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(15,123,140,0.10);
+  }
+  .hero-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 44px 24px 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(15,123,140,0.3);
+    color: #7fd8e8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(15,123,140,0.4);
+  }
+  .hero h1 {
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: #5dd3e0; }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 24px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+  .hero-meta-item .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #5dd3e0;
+    flex-shrink: 0;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: rgba(255,255,255,0.1);
+    height: 4px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #0F7B8C, #5dd3e0);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* NOTICE STRIP */
+  .notice {
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: #92400e;
+  }
+  .notice strong { color: #78350f; }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--navy);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header .icon {
+    width: 28px; height: 28px;
+    background: rgba(93,211,224,0.18);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .section-header .badge {
+    margin-left: auto;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+  .section-body {
+    padding: 24px;
+  }
+
+  /* FORM FIELDS */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .field label .opt {
+    font-weight: 400;
+    color: var(--text-light);
+    font-size: 12px;
+  }
+  .field input[type="text"],
+  .field select {
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .field input[type="text"]:focus,
+  .field select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15,123,140,0.12);
+  }
+
+  /* RADIO GROUPS */
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .radio-group label:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-light);
+  }
+  .radio-group input[type="radio"] { display: none; }
+  .radio-group input[type="radio"]:checked + span {
+    color: var(--teal);
+  }
+  .radio-group label:has(input:checked) {
+    border-color: var(--teal);
+    background: var(--teal-light);
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  /* LIKERT SECTION LABEL */
+  .subsection-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    padding: 14px 24px 4px;
+    border-top: 1px solid var(--border);
+    background: var(--teal-light);
+  }
+  .subsection-label:first-of-type { border-top: none; }
+
+  /* SCALE LEGEND */
+  .scale-legend {
+    display: flex;
+    gap: 0;
+    background: var(--navy);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .scale-legend-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .scale-legend-item:last-child { border-right: none; }
+  .scale-legend-item .num {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #5dd3e0;
+    margin-bottom: 2px;
+  }
+
+  /* LIKERT TABLE */
+  .likert-table { width: 100%; border-collapse: collapse; }
+  .likert-table thead th {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px 6px;
+    letter-spacing: 0.03em;
+  }
+  .likert-table thead th:first-child { text-align: left; padding-left: 16px; }
+  .likert-table tbody tr { transition: background 0.15s; }
+  .likert-table tbody tr:nth-child(odd) { background: var(--row-alt); }
+  .likert-table tbody tr:nth-child(even) { background: #fff; }
+  .likert-table tbody tr:hover { background: var(--teal-mid); }
+  .likert-table td {
+    padding: 12px 6px;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+  }
+  .likert-table td:first-child {
+    padding-left: 16px;
+    color: var(--text);
+    line-height: 1.5;
+    width: 55%;
+  }
+  .likert-table td:not(:first-child) { text-align: center; width: 9%; }
+  .q-num {
+    display: inline-block;
+    width: 22px; height: 22px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 22px;
+    text-align: center;
+    margin-right: 8px;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* CUSTOM RADIO CELLS */
+  .likert-radio { display: none; }
+  .likert-dot {
+    display: inline-block;
+    width: 20px; height: 20px;
+    border: 2px solid #bfc8d6;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.15s;
+    vertical-align: middle;
+    position: relative;
+  }
+  .likert-radio:checked + .likert-dot {
+    border-color: var(--teal);
+    background: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15,123,140,0.15);
+  }
+  .likert-radio:checked + .likert-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  /* OPEN ENDED */
+  .open-q { margin-bottom: 20px; }
+  .open-q label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .open-q label .q-num { background: var(--teal); }
+  .open-q textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+  }
+  .open-q textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(15,123,140,0.12);
+  }
+
+  /* SUBMIT */
+  .submit-section {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .submit-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: #0d6b7a; }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn svg { width: 18px; height: 18px; }
+
+  /* SUCCESS SCREEN */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 32px;
+  }
+  .success-screen h2 { font-size: 22px; color: var(--navy); margin-bottom: 10px; }
+  .success-screen p { font-size: 14px; color: var(--text-muted); max-width: 400px; margin: 0 auto; }
+
+  /* REQUIRED MARK */
+  .req { color: var(--accent); margin-left: 2px; }
+
+  /* MOBILE TABLE SCROLL */
+  .table-scroll { overflow-x: auto; }
+  @media (max-width: 580px) {
+    .section-body { padding: 16px; }
+    .likert-table td:first-child { font-size: 12px; }
+    .scale-legend-item { font-size: 10px; }
+  }
+
+  /* VALIDATION ERROR */
+  .field-error {
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 4px;
+    display: none;
+  }
+  .field-error.show { display: block; }
+  .error-row {
+    background: #fff5f5 !important;
+  }
+  .error-hint {
+    font-size: 11px;
+    color: var(--accent);
+    display: none;
+    margin-top: 4px;
+    padding-left: 16px;
+  }
+  .error-hint.show { display: block; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Academic Research Survey</div>
+    <h1>Cyber Security Awareness<br><span>Among University Students</span></h1>
+    <p class="hero-sub">Muhammad Ali Jinnah University · Business Research Methods (BRM)</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="dot"></span> Takes approx. 5–7 minutes</div>
+      <div class="hero-meta-item"><span class="dot"></span> 20 Likert-scale statements</div>
+      <div class="hero-meta-item"><span class="dot"></span> Anonymous & confidential</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</header>
+
+<div class="notice">
+  <strong>Confidential:</strong> Your responses are anonymous and will be used solely for academic research purposes at MAJU.
+</div>
+
+<main class="container" id="formContainer">
+  <form id="surveyForm" novalidate>
+
+    <!-- SECTION A -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="icon">👤</div>
+        <h2>Section A — Participant Information</h2>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field">
+            <label>Name <span class="opt">(optional)</span></label>
+            <input type="text" name="name" placeholder="Your name (or leave blank)">
+          </div>
+          <div class="field">
+            <label>Gender <span class="req">*</span></label>
+            <div class="radio-group" id="genderGroup">
+              <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
+              <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+              <label><input type="radio" name="gender" value="Other"><span>Other / Prefer not to say</span></label>
+            </div>
+            <div class="field-error" id="genderErr">Please select your gender.</div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Department <span class="req">*</span></label>
+            <select name="department" id="deptField">
+              <option value="">— Select department —</option>
+              <option>Business Administration</option>
+              <option>Computer Science</option>
+              <option>Software Engineering</option>
+              <option>Social Sciences</option>
+              <option>Management Sciences</option>
+              <option>Other</option>
+            </select>
+            <div class="field-error" id="deptErr">Please select your department.</div>
+          </div>
+          <div class="field">
+            <label>Year of Study <span class="req">*</span></label>
+            <div class="radio-group" id="yearGroup">
+              <label><input type="radio" name="year" value="1st"><span>1st Year</span></label>
+              <label><input type="radio" name="year" value="2nd"><span>2nd Year</span></label>
+              <label><input type="radio" name="year" value="3rd"><span>3rd Year</span></label>
+              <label><input type="radio" name="year" value="4th"><span>4th Year</span></label>
+            </div>
+            <div class="field-error" id="yearErr">Please select your year.</div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Primary Device</label>
+            <div class="radio-group">
+              <label><input type="radio" name="device" value="Smartphone"><span>📱 Smartphone</span></label>
+              <label><input type="radio" name="device" value="Laptop"><span>💻 Laptop/PC</span></label>
+              <label><input type="radio" name="device" value="Both"><span>Both</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Daily Internet Usage</label>
+            <div class="radio-group">
+              <label><input type="radio" name="internet" value="<2 hrs"><span>&lt; 2 hrs</span></label>
+              <label><input type="radio" name="internet" value="2–5 hrs"><span>2–5 hrs</span></label>
+              <label><input type="radio" name="internet" value=">5 hrs"><span>&gt; 5 hrs</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION B -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="icon">🔒</div>
+        <h2>Section B — Cyber Security Awareness Statements</h2>
+        <span class="badge">20 questions</span>
+      </div>
+      <div class="section-body" style="padding: 0 0 4px;">
+        <div style="padding: 16px 24px 12px;">
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">For each statement below, select the option that best represents your level of agreement.</p>
+          <div class="scale-legend">
+            <div class="scale-legend-item"><span class="num">5</span>Strongly Agree</div>
+            <div class="scale-legend-item"><span class="num">4</span>Agree</div>
+            <div class="scale-legend-item"><span class="num">3</span>Neutral</div>
+            <div class="scale-legend-item"><span class="num">2</span>Disagree</div>
+            <div class="scale-legend-item"><span class="num">1</span>Strongly Disagree</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="likert-table" id="likertTable">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding-left:16px;">Statement</th>
+                <th>5<br><small style="font-weight:400;opacity:.7">Strongly<br>Agree</small></th>
+                <th>4<br><small style="font-weight:400;opacity:.7">Agree</small></th>
+                <th>3<br><small style="font-weight:400;opacity:.7">Neutral</small></th>
+                <th>2<br><small style="font-weight:400;opacity:.7">Disagree</small></th>
+                <th>1<br><small style="font-weight:400;opacity:.7">Strongly<br>Disagree</small></th>
+              </tr>
+            </thead>
+            <tbody id="likertBody">
+            </tbody>
+          </table>
+        </div>
+        <div id="likertErr" class="error-hint" style="padding: 8px 16px;">⚠ Please answer all statements before submitting.</div>
+      </div>
+    </div>
+
+    <!-- SECTION C -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="icon">💬</div>
+        <h2>Section C — Open-Ended Questions</h2>
+        <span class="badge">Optional</span>
+      </div>
+      <div class="section-body">
+        <div class="open-q">
+          <label><span class="q-num">1</span> Have you personally experienced a cyber attack, online scam, or fraud? If yes, briefly describe what happened:</label>
+          <textarea name="openq1" placeholder="Your answer here (optional)..."></textarea>
+        </div>
+        <div class="open-q">
+          <label><span class="q-num">2</span> What steps do you currently take to protect yourself online?</label>
+          <textarea name="openq2" placeholder="Your answer here (optional)..."></textarea>
+        </div>
+        <div class="open-q">
+          <label><span class="q-num">3</span> What should MAJU do to improve cyber security awareness among students?</label>
+          <textarea name="openq3" placeholder="Your answer here (optional)..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <p class="submit-note">
+        Thank you for taking the time to complete this survey.<br>
+        Your responses will contribute to improving cyber safety awareness at MAJU.
+      </p>
+      <button type="submit" class="submit-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+        Submit My Responses
+      </button>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✅</div>
+    <h2>Response Submitted!</h2>
+    <p>Thank you for participating in our cyber security awareness study. Your contribution helps make MAJU a safer digital campus.</p>
+    <br>
+    <p style="font-size:13px;color:var(--text-light);">— Rubaisha, Ebad &amp; Yousuf · Business Research Methods (BRM)</p>
+  </div>
+
+</main>
+
+<script>
+const questions = [
+  {
+    section: "Part 1 — Knowledge & Awareness",
+    items: [
+      "I am familiar with the term 'cyber security'.",
+      "I can identify signs of a phishing email (e.g., suspicious sender, urgent language).",
+      "I know what two-factor authentication (2FA) is and how it works.",
+      "I am aware of the FIA Cyber Crime Wing and how to report cyber crimes in Pakistan.",
+      "I know the difference between HTTP and HTTPS websites."
+    ]
+  },
+  {
+    section: "Part 2 — Personal Security Practices",
+    items: [
+      "I use strong and unique passwords for my online accounts.",
+      "I regularly update my passwords.",
+      "I use two-factor authentication (2FA) on my important accounts (email, banking).",
+      "I check the URL of a website before entering my login credentials.",
+      "I avoid using public Wi-Fi for accessing sensitive accounts (e.g., banking, email)."
+    ]
+  },
+  {
+    section: "Part 3 — Experience with Cyber Threats",
+    items: [
+      "I have received a suspicious email or message asking for personal information.",
+      "I have received a phone call or SMS asking me to share an OTP (one-time password).",
+      "I or someone I know has experienced account hacking or online fraud.",
+      "I have clicked on a link in an email or SMS without verifying its authenticity.",
+      "I have accidentally downloaded a suspicious file or application."
+    ]
+  },
+  {
+    section: "Part 4 — Institutional & Social Awareness",
+    items: [
+      "My university provides training or awareness sessions on cyber security.",
+      "I feel my university's online systems (portals, email) are adequately secured.",
+      "My friends and classmates are generally aware of cyber security risks.",
+      "Social media platforms are a significant source of cyber threats for students.",
+      "Universities should make cyber security education a mandatory part of their curriculum."
+    ]
+  }
+];
+
+const tbody = document.getElementById('likertBody');
+let qNum = 1;
+
+questions.forEach(group => {
+  const secRow = document.createElement('tr');
+  secRow.innerHTML = `<td colspan="6" style="padding:10px 16px 6px;background:#f0f7fb;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#0F7B8C;border-top:2px solid #C2EBE4;">${group.section}</td>`;
+  tbody.appendChild(secRow);
+
+  group.items.forEach(q => {
+    const tr = document.createElement('tr');
+    tr.dataset.q = qNum;
+    let cells = `<td><span class="q-num">${qNum}</span>${q}</td>`;
+    for (let v = 5; v >= 1; v--) {
+      cells += `<td><label style="cursor:pointer;"><input class="likert-radio" type="radio" name="q${qNum}" value="${v}"><span class="likert-dot"></span></label></td>`;
+    }
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+    qNum++;
+  });
+});
+
+// Progress bar
+function updateProgress() {
+  const total = 20;
+  let answered = 0;
+  for (let i = 1; i <= total; i++) {
+    if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  }
+  const pct = (answered / total) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+document.getElementById('likertTable').addEventListener('change', updateProgress);
+
+// Form submit
+document.getElementById('surveyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  // Gender
+  const gender = document.querySelector('input[name="gender"]:checked');
+  const gErr = document.getElementById('genderErr');
+  if (!gender) { gErr.classList.add('show'); valid = false; }
+  else { gErr.classList.remove('show'); }
+
+  // Dept
+  const dept = document.getElementById('deptField');
+  const dErr = document.getElementById('deptErr');
+  if (!dept.value) { dErr.classList.add('show'); valid = false; }
+  else { dErr.classList.remove('show'); }
+
+  // Year
+  const year = document.querySelector('input[name="year"]:checked');
+  const yErr = document.getElementById('yearErr');
+  if (!year) { yErr.classList.add('show'); valid = false; }
+  else { yErr.classList.remove('show'); }
+
+  // Likert — check all 20
+  let allAnswered = true;
+  for (let i = 1; i <= 20; i++) {
+    const row = document.querySelector(`tr[data-q="${i}"]`);
+    if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+      allAnswered = false;
+      if (row) row.classList.add('error-row');
+    } else {
+      if (row) row.classList.remove('error-row');
+    }
+  }
+  const lErr = document.getElementById('likertErr');
+  if (!allAnswered) { lErr.classList.add('show'); valid = false; }
+  else { lErr.classList.remove('show'); }
+
+  if (!valid) {
+    const firstErr = document.querySelector('.field-error.show, .error-hint.show, .error-row');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // Success
+  document.getElementById('formContainer').style.display = 'none';
+  document.getElementById('formContainer').insertAdjacentElement('afterend', document.getElementById('successScreen'));
+  document.getElementById('successScreen').classList.add('show');
+  document.getElementById('progressBar').style.width = '100%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Clear error on likert change
+document.getElementById('likertTable').addEventListener('change', function(e) {
+  if (e.target.type === 'radio') {
+    const row = e.target.closest('tr');
+    if (row) row.classList.remove('error-row');
+    document.getElementById('likertErr').classList.remove('show');
+  }
+});
+</script>
+</body>
+</html>
